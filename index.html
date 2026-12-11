@@ -38,6 +38,11 @@ section{background:#000;scroll-margin-top:80px}
 .track{display:flex;width:max-content;animation:marquee 30s linear infinite}
 @keyframes marquee{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.track,.ring::before{animation:none}}
+.svc{background:linear-gradient(145deg,#1c1c1c,#050505);border:1px solid #333;transition:.35s}
+.svc:hover{background:#fff;color:#000;transform:translateY(-8px)}
+.mark{opacity:.07;transition:.5s;stroke-width:1}.svc:hover .mark{opacity:.12;transform:rotate(-12deg) scale(1.1)}
+.tile{background:#fff;color:#000;box-shadow:6px 6px 0 #444;transition:.35s}.svc:hover .tile{background:#000;color:#fff;box-shadow:6px 6px 0 #bbb;transform:rotate(-6deg)}
+.chip{border:1px solid currentColor;opacity:.65}
 </style>
 </head>
 <body class="font-sans">
@@ -134,13 +139,16 @@ section{background:#000;scroll-margin-top:80px}
         <a href="https://wa.me/919041177722" target="_blank" rel="noopener" class="btn solid w-full">Start a Conversation</a>
       </div>
     </div>
-    <!-- Upwork: profile ka screenshot "upwork.png" naam se isi folder me rakhein -->
-    <div id="upwork" class="max-w-4xl mx-auto mt-20 text-center">
-      <img src="https://cdn.simpleicons.org/upwork/000000" alt="Upwork" class="h-14 w-auto mx-auto mb-4">
-      <h2 class="h2">Find Me on Upwork</h2><div class="bar"></div>
-      <a href="https://www.upwork.com/freelancers/kushalrajanwal" target="_blank" rel="noopener" class="glass lift block rounded-3xl overflow-hidden">
-        <img src="upwork.png" alt="Kushal Rajanwal's Upwork profile" onerror="this.remove()" class="w-full h-auto">
-        <span class="block p-6 font-bold">View my Upwork profile ↗</span>
+    <div id="upwork" class="mt-24 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5 space-y-6">
+        <img src="https://cdn.simpleicons.org/upwork/000000" alt="Upwork" class="h-12 w-auto">
+        <h2 class="font-display font-bold text-3xl sm:text-5xl">Top Rated on Upwork</h2>
+        <p class="text-neutral-400 leading-relaxed">High-converting landing pages and funnels with AI-driven automation. See client feedback, work history and portfolio on my Upwork profile.</p>
+        <div class="grid grid-cols-2 gap-3"><div class="glass rounded-2xl p-4"><b class="block text-2xl font-display">100%</b><span class="text-[11px] font-mono text-neutral-400">Job Success</span></div><div class="glass rounded-2xl p-4"><b class="block text-2xl font-display">4.8 ★</b><span class="text-[11px] font-mono text-neutral-400">98 reviews</span></div><div class="glass rounded-2xl p-4"><b class="block text-2xl font-display">154</b><span class="text-[11px] font-mono text-neutral-400">Total jobs</span></div><div class="glass rounded-2xl p-4"><b class="block text-2xl font-display">4.2K</b><span class="text-[11px] font-mono text-neutral-400">Total hours</span></div></div>
+        <a href="https://www.upwork.com/freelancers/kushalrajanwal" target="_blank" rel="noopener" class="btn solid">View my Upwork profile ↗</a>
+      </div>
+      <a href="https://www.upwork.com/freelancers/kushalrajanwal" target="_blank" rel="noopener" class="lg:col-span-7 glass lift block rounded-3xl p-3">
+        <img src="upwork.png" alt="Kushal R. Upwork profile with client feedback" class="w-full h-auto rounded-2xl">
       </a>
     </div>
   </div>
@@ -203,7 +211,14 @@ const services = [
   ['bot','AI Automation','Automating repetitive business workflows with AI tools.'],
   ['database','Database Design & Optimization','Clean database structure, faster queries and reliable performance.']
 ];
-$('services-grid').innerHTML = services.map(([i,t,d]) => `<div class="glass lift p-8 rounded-3xl space-y-4"><div class="w-14 h-14 rounded-2xl bg-white text-black flex items-center justify-center"><i data-lucide="${i}" class="w-7 h-7"></i></div><h3 class="text-xl font-bold font-display">${t}</h3><p class="text-neutral-400 text-xs leading-relaxed">${d}</p></div>`).join('');
+const tags = [['REST','Integrations','Auth'],['iOS','Android','Web Services'],['Catalog','Cart','Orders'],['Checkout','Subscriptions','Secure'],['Portals','Admin Panels','Websites'],['Backend','Real-time','APIs'],['Components','SPA','Responsive'],['Workflows','AI Tools','Time Saving'],['Schema','Queries','Performance']];
+$('services-grid').innerHTML = services.map(([i,t,d],n) => `<div class="svc relative overflow-hidden rounded-3xl p-8 flex flex-col gap-5">
+  <i data-lucide="${i}" class="mark absolute -right-8 -top-8 w-44 h-44"></i>
+  <div class="tile w-16 h-16 rounded-2xl flex items-center justify-center"><i data-lucide="${i}" class="w-8 h-8"></i></div>
+  <h3 class="text-2xl font-bold font-display">${t}</h3>
+  <p class="text-sm leading-relaxed opacity-70">${d}</p>
+  <div class="mt-auto flex flex-wrap gap-2">${tags[n].map(x => `<span class="chip px-3 py-1 rounded-full text-[11px] font-mono">${x}</span>`).join('')}</div>
+</div>`).join('');
 const names = services.map(s => s[1]);
 $('ticker').innerHTML = [...names, ...names].map(n => `<span class="px-5 whitespace-nowrap">✓ ${n}</span>`).join('');
 $('type').innerHTML = names.map(n => `<option>${n}</option>`).join('');
