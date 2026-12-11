@@ -219,7 +219,6 @@ $('cards').innerHTML = [
   ['briefcase','Upwork','kushalrajanwal','https://www.upwork.com/freelancers/kushalrajanwal']
 ].map(([i,t,s,u]) => `<a href="${u}" class="glass lift p-6 rounded-2xl flex items-center gap-4"><span class="w-12 h-12 rounded-xl bg-white text-black flex items-center justify-center">${i==='briefcase' ? '<img src="https://cdn.simpleicons.org/upwork/000000" alt="Upwork" class="w-7 h-7">' : `<i data-lucide="${i}"></i>`}</span><span class="flex-1"><b class="block font-display">${t}</b><span class="text-neutral-400 text-xs font-mono">${s}</span></span><i data-lucide="arrow-up-right" class="w-5 h-5"></i></a>`).join('');
 
-// Apni screenshot ke liye project me img: "projects/name.jpg" add karein
 const labels = { all:'ALL PROJECTS', finance:'REAL ESTATE & FINANCE', ecommerce:'E-COMMERCE', web:'WEBSITES', app:'APPS & LEARNING' };
 const P = (title,cat,url,desc) => ({ title,cat,url,desc });
 const projects = [
@@ -233,13 +232,16 @@ const projects = [
   P('Priority Title & Escrow','finance','https://www.prioritytitle.com/','Title and escrow services across all 50 US states.'),
   P('Priority Title','finance','https://prioritytitle.biz/','Website for title services.')
 ];
-const shot = p => p.img || 'https://image.thum.io/get/width/800/crop/500/noanimate/' + p.url;
+// Pehle projects/ folder ki image, na mile to auto screenshot (16:10). Blocked sites par auto screenshot nahi lete
+const BLOCKED = ['First American', 'Institute of Digital Dentistry'];
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const shot = p => 'projects/' + slug(p.title) + '.jpg';
 function imgFail(el) {
   const p = projects[el.dataset.i];
-  if (!el.dataset.tried) { el.dataset.tried = 1; el.src = 'https://s.wordpress.com/mshots/v1/' + encodeURIComponent(p.url) + '?w=800&h=500'; }
+  if (!el.dataset.tried && !BLOCKED.includes(p.title)) { el.dataset.tried = 1; el.src = 'https://s.wordpress.com/mshots/v1/' + encodeURIComponent(p.url) + '?w=800&h=500'; }
   else el.remove();
 }
-const pic = (p,i) => `<div class="relative aspect-[16/10] bg-neutral-900 flex items-center justify-center overflow-hidden rounded-t-2xl"><span class="font-display font-bold text-neutral-500">${p.title}</span><img src="${shot(p)}" data-i="${i}" alt="${p.title}" loading="lazy" onerror="imgFail(this)" class="absolute inset-0 w-full h-full object-contain"></div>`;
+const pic = (p,i) => `<div class="relative aspect-[16/10] bg-neutral-900 flex items-center justify-center overflow-hidden rounded-t-2xl"><span class="font-display font-bold text-neutral-500">${p.title}</span><img src="${shot(p)}" data-i="${i}" alt="${p.title}" loading="lazy" onerror="imgFail(this)" class="absolute inset-0 w-full h-full object-cover object-top"></div>`;
 
 function render(cat) {
   $('filters').innerHTML = Object.entries(labels).map(([k,l]) => `<button onclick="render('${k}')" class="px-5 py-2.5 rounded-xl text-xs font-mono font-bold ${k===cat?'solid':'glass'}">${l}</button>`).join('');
