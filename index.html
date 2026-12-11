@@ -45,7 +45,7 @@ section{background:#000;scroll-margin-top:80px}
 <header class="fixed top-0 inset-x-0 z-40 px-4 pt-4">
   <div class="max-w-7xl mx-auto glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between">
     <a href="#home" class="flex items-center gap-3">
-  <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 via-cyan-500 to-amber-400 p-[1px] shadow-lg shadow-purple-500/20 group-hover:scale-105 transition-transform">
+      <span class="w-10 h-10 shrink-0 rounded-xl border border-white/40 overflow-hidden block"><img src="profile_pic.jpeg" alt="Kushal Rajanwal" class="gray w-full h-full object-cover object-top"></span>
       <span><b class="font-display block leading-none">Kushal Rajanwal</b><span class="text-[10px] font-mono uppercase text-neutral-400">Project Manager</span></span>
     </a>
     <nav id="nav" class="hidden md:flex absolute md:static top-full mt-2 md:mt-0 inset-x-4 flex-col md:flex-row gap-5 md:gap-8 p-5 md:p-0 bg-black md:bg-transparent rounded-2xl text-xs font-mono uppercase text-neutral-300">
@@ -53,6 +53,7 @@ section{background:#000;scroll-margin-top:80px}
     </nav>
     <div class="flex items-center gap-2">
       <a href="https://wa.me/919041177722" target="_blank" rel="noopener" class="hidden lg:flex btn glass !px-4 !py-2.5 !text-xs"><i data-lucide="message-square" class="w-4 h-4"></i>WhatsApp</a>
+      <a href="https://www.upwork.com/freelancers/kushalrajanwal" target="_blank" rel="noopener" aria-label="Upwork profile" class="btn glass !px-3 !py-2.5"><img src="https://cdn.simpleicons.org/upwork/white" alt="Upwork" class="h-4 w-auto"></a>
       <a href="tel:+919041177722" class="btn solid !px-4 !py-2.5 !text-xs"><i data-lucide="phone" class="w-4 h-4"></i><span class="hidden sm:inline">Call Direct</span></a>
       <button id="toggle" class="md:hidden p-2 rounded-xl glass" aria-label="Open menu"><i data-lucide="menu"></i></button>
     </div>
@@ -74,6 +75,7 @@ section{background:#000;scroll-margin-top:80px}
       <div class="pt-6 border-t border-neutral-800 flex flex-wrap justify-center lg:justify-start gap-6 text-xs text-neutral-400 font-mono">
         <a href="mailto:info@pinaxiz.com" class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4"></i>info@pinaxiz.com</a>
         <a href="tel:+919041177722" class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i>+91 9041177722</a>
+        <a href="https://www.upwork.com/freelancers/kushalrajanwal" target="_blank" rel="noopener" class="flex items-center gap-2"><img src="https://cdn.simpleicons.org/upwork/white" alt="Upwork" class="h-4 w-auto">Upwork Profile</a>
       </div>
     </div>
     <div class="lg:col-span-5 flex justify-center">
@@ -81,7 +83,7 @@ section{background:#000;scroll-margin-top:80px}
         <div class="ring">
           <div class="relative bg-black p-3 rounded-[2.35rem]">
             <div class="relative h-[420px] sm:h-[480px] rounded-2xl overflow-hidden bg-neutral-900 flex items-center justify-center">
-              <img src="profile_pic.jpeg" alt="Malkiat Singh — Web Designer &amp; Front End Developer" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700">
+              <img src="profile_pic.jpeg" alt="Kushal Rajanwal" class="gray absolute inset-0 w-full h-full object-cover object-top">
               <div class="absolute bottom-4 inset-x-4 glass p-4 rounded-xl flex items-center justify-between">
                 <div><h4 class="text-xs font-bold font-display">Kushal Rajanwal</h4><p class="text-[11px] text-neutral-400">Project Manager</p></div>
                 <span class="px-2.5 py-1 rounded-full bg-white text-black text-[10px] font-mono font-bold">ONLINE</span>
@@ -131,6 +133,15 @@ section{background:#000;scroll-margin-top:80px}
         </div>
         <a href="https://wa.me/919041177722" target="_blank" rel="noopener" class="btn solid w-full">Start a Conversation</a>
       </div>
+    </div>
+    <!-- Upwork: profile ka screenshot "upwork.png" naam se isi folder me rakhein -->
+    <div id="upwork" class="max-w-4xl mx-auto mt-20 text-center">
+      <img src="https://cdn.simpleicons.org/upwork/000000" alt="Upwork" class="h-14 w-auto mx-auto mb-4">
+      <h2 class="h2">Find Me on Upwork</h2><div class="bar"></div>
+      <a href="https://www.upwork.com/freelancers/kushalrajanwal" target="_blank" rel="noopener" class="glass lift block rounded-3xl overflow-hidden">
+        <img src="upwork.png" alt="Kushal Rajanwal's Upwork profile" onerror="this.remove()" class="w-full h-auto">
+        <span class="block p-6 font-bold">View my Upwork profile ↗</span>
+      </a>
     </div>
   </div>
 </section>
@@ -204,8 +215,9 @@ $('skills-list').innerHTML = skills.map(([n,v]) => `<div class="glass p-5 rounde
 $('cards').innerHTML = [
   ['message-circle','WhatsApp Chat','+91 9041177722','https://wa.me/919041177722'],
   ['phone-call','Phone Call','+91 9041177722','tel:+919041177722'],
-  ['mail','Direct Email','info@pinaxiz.com','mailto:info@pinaxiz.com']
-].map(([i,t,s,u]) => `<a href="${u}" class="glass lift p-6 rounded-2xl flex items-center gap-4"><span class="w-12 h-12 rounded-xl bg-white text-black flex items-center justify-center"><i data-lucide="${i}"></i></span><span class="flex-1"><b class="block font-display">${t}</b><span class="text-neutral-400 text-xs font-mono">${s}</span></span><i data-lucide="arrow-up-right" class="w-5 h-5"></i></a>`).join('');
+  ['mail','Direct Email','info@pinaxiz.com','mailto:info@pinaxiz.com'],
+  ['briefcase','Upwork','kushalrajanwal','https://www.upwork.com/freelancers/kushalrajanwal']
+].map(([i,t,s,u]) => `<a href="${u}" class="glass lift p-6 rounded-2xl flex items-center gap-4"><span class="w-12 h-12 rounded-xl bg-white text-black flex items-center justify-center">${i==='briefcase' ? '<img src="https://cdn.simpleicons.org/upwork/000000" alt="Upwork" class="w-7 h-7">' : `<i data-lucide="${i}"></i>`}</span><span class="flex-1"><b class="block font-display">${t}</b><span class="text-neutral-400 text-xs font-mono">${s}</span></span><i data-lucide="arrow-up-right" class="w-5 h-5"></i></a>`).join('');
 
 // Apni screenshot ke liye project me img: "projects/name.jpg" add karein
 const labels = { all:'ALL PROJECTS', finance:'REAL ESTATE & FINANCE', ecommerce:'E-COMMERCE', web:'WEBSITES', app:'APPS & LEARNING' };
