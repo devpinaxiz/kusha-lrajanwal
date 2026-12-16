@@ -251,14 +251,14 @@ $('cards').innerHTML = [
 ].map(([i,t,s,u]) => `<a href="${u}" class="glass lift p-6 rounded-2xl flex items-center gap-4"><span class="w-12 h-12 rounded-xl bg-white text-black flex items-center justify-center">${i==='linkedin' ? '<b class="text-xl">in</b>' : i==='briefcase' ? '<img src="https://cdn.simpleicons.org/upwork/000000" alt="Upwork" class="w-7 h-7">' : `<i data-lucide="${i}"></i>`}</span><span class="flex-1"><b class="block font-display">${t}</b><span class="text-neutral-400 text-xs font-mono">${s}</span></span><i data-lucide="arrow-up-right" class="w-5 h-5"></i></a>`).join('');
 
 const labels = { all:'ALL PROJECTS', finance:'REAL ESTATE & FINANCE', ecommerce:'E-COMMERCE', web:'WEBSITES', app:'APPS & LEARNING' };
-const P = (title,cat,url,desc) => ({ title,cat,url,desc });
+const P = (title,cat,url,desc,img) => ({ title,cat,url,desc,img });
 const projects = [
-  P('First American','finance','https://www.firstam.com/','Title insurance and real estate settlement services website.'),
+  P('First American','finance','https://www.firstam.com/','Title insurance and real estate settlement services website.','projects/First-American.png'),
   P('VitaTec','web','https://www.vitatec.com/en/','Multi-language company website.'),
   P('ViviPro','web','https://vivipro.ch/','Business website for a Swiss domain brand.'),
   P('Noon Shop','ecommerce','https://www.noonshop.com/','E-commerce store with product catalog and category browsing.'),
-  P('Institute of Digital Dentistry','app','https://academy.instituteofdigitaldentistry.com/','Online learning academy for digital dentistry.'),
-  P('Homespire Home Loans','finance','https://homespirehomeloans.com/','Mortgage and home loan website.'),
+  P('Institute of Digital Dentistry','app','https://academy.instituteofdigitaldentistry.com/','Online learning academy for digital dentistry.','projects/Digital-Dentistry.png'),
+  P('Homespire Home Loans','finance','https://homespirehomeloans.com/','Mortgage and home loan website.','projects/HomespireHomeLoans.png'),
   P('PhotoPerfect','app','https://photoperfectapp.com/','Website for a photo app.'),
   P('Priority Title & Escrow','finance','https://www.prioritytitle.com/','Title and escrow services across all 50 US states.'),
   P('Priority Title','finance','https://prioritytitle.biz/','Website for title services.')
@@ -266,7 +266,7 @@ const projects = [
 // Pehle projects/ folder ki image, na mile to auto screenshot (16:10). Blocked sites par auto screenshot nahi lete
 const BLOCKED = ['First American', 'Institute of Digital Dentistry'];
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-const shot = p => 'projects/' + slug(p.title) + '.jpg';
+const shot = p => p.img || 'projects/' + slug(p.title) + '.jpg';
 function imgFail(el) {
   const p = projects[el.dataset.i];
   if (!el.dataset.tried && !BLOCKED.includes(p.title)) { el.dataset.tried = 1; el.src = 'https://s.wordpress.com/mshots/v1/' + encodeURIComponent(p.url) + '?w=800&h=500'; }
