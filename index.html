@@ -253,12 +253,12 @@ $('cards').innerHTML = [
 const labels = { all:'ALL PROJECTS', finance:'REAL ESTATE & FINANCE', ecommerce:'E-COMMERCE', web:'WEBSITES', app:'APPS & LEARNING' };
 const P = (title,cat,url,desc,img) => ({ title,cat,url,desc,img });
 const projects = [
-  P('First American','finance','https://www.firstam.com/','Title insurance and real estate settlement services website.','projects/First-American.png'),
+  P('First American','finance','https://www.firstam.com/','Title insurance and real estate settlement services website.','First-American.png'),
   P('VitaTec','web','https://www.vitatec.com/en/','Multi-language company website.'),
   P('ViviPro','web','https://vivipro.ch/','Business website for a Swiss domain brand.'),
   P('Noon Shop','ecommerce','https://www.noonshop.com/','E-commerce store with product catalog and category browsing.'),
-  P('Institute of Digital Dentistry','app','https://academy.instituteofdigitaldentistry.com/','Online learning academy for digital dentistry.','projects/Digital-Dentistry.png'),
-  P('Homespire Home Loans','finance','https://homespirehomeloans.com/','Mortgage and home loan website.','projects/HomespireHomeLoans.png'),
+  P('Institute of Digital Dentistry','app','https://academy.instituteofdigitaldentistry.com/','Online learning academy for digital dentistry.','Digital-Dentistry.png'),
+  P('Homespire Home Loans','finance','https://homespirehomeloans.com/','Mortgage and home loan website.','HomespireHomeLoans.png'),
   P('PhotoPerfect','app','https://photoperfectapp.com/','Website for a photo app.'),
   P('Priority Title & Escrow','finance','https://www.prioritytitle.com/','Title and escrow services across all 50 US states.'),
   P('Priority Title','finance','https://prioritytitle.biz/','Website for title services.')
@@ -269,6 +269,7 @@ const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const shot = p => p.img || 'projects/' + slug(p.title) + '.jpg';
 function imgFail(el) {
   const p = projects[el.dataset.i];
+  if (p.img && !el.dataset.alt) { el.dataset.alt = 1; el.src = 'projects/' + p.img; return; }
   if (!el.dataset.tried && !BLOCKED.includes(p.title)) { el.dataset.tried = 1; el.src = 'https://s.wordpress.com/mshots/v1/' + encodeURIComponent(p.url) + '?w=800&h=500'; }
   else el.remove();
 }
